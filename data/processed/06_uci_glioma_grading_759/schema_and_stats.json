@@ -1,0 +1,239 @@
+{
+  "dataset_id": "06_uci_glioma_grading_759",
+  "title": "UCI Glioma Grading Clinical & Mutation Features (UCI #759)",
+  "category": "true_brain_tumour_lab",
+  "source_condition": "glioma_gbm_vs_lgg",
+  "modality": "clinical_and_somatic_mutation_panel_lab",
+  "home_accessible": false,
+  "has_healthy_controls": false,
+  "status": "ready",
+  "primary_target": "target_tumour_grade",
+  "target_columns": [
+    "target_tumour_grade",
+    "target_tumour_type"
+  ],
+  "target_label_maps": {
+    "target_tumour_grade": {
+      "0": "LGG",
+      "1": "GBM"
+    },
+    "target_tumour_type": {
+      "0": "astrocytoma_anaplastic",
+      "1": "astrocytoma_nos",
+      "2": "glioblastoma",
+      "3": "mixed_glioma",
+      "4": "oligodendroglioma_anaplastic",
+      "5": "oligodendroglioma_nos"
+    }
+  },
+  "id_columns": [
+    "dataset_id",
+    "subject_id",
+    "record_id",
+    "source_condition"
+  ],
+  "n_rows_total": 858,
+  "n_unique_subjects": 858,
+  "n_features_raw_input": 28,
+  "n_features_final": 31,
+  "feature_columns_raw_input": [
+    "gender",
+    "age_at_diagnosis",
+    "race",
+    "idh1",
+    "tp53",
+    "atrx",
+    "pten",
+    "egfr",
+    "cic",
+    "muc16",
+    "pik3ca",
+    "nf1",
+    "pik3r1",
+    "fubp1",
+    "rb1",
+    "notch1",
+    "bcor",
+    "csmd3",
+    "smarca4",
+    "grin2a",
+    "idh2",
+    "fat4",
+    "pdgfra",
+    "total_mutation_count",
+    "idh_any_mutated",
+    "idh_tp53_atrx_triad",
+    "pten_egfr_gbm_signal",
+    "cic_fubp1_oligo_signal"
+  ],
+  "feature_columns_final": [
+    "gender",
+    "age_at_diagnosis",
+    "idh1",
+    "tp53",
+    "atrx",
+    "pten",
+    "egfr",
+    "cic",
+    "muc16",
+    "pik3ca",
+    "nf1",
+    "pik3r1",
+    "fubp1",
+    "rb1",
+    "notch1",
+    "bcor",
+    "csmd3",
+    "smarca4",
+    "grin2a",
+    "idh2",
+    "fat4",
+    "pdgfra",
+    "total_mutation_count",
+    "idh_any_mutated",
+    "idh_tp53_atrx_triad",
+    "pten_egfr_gbm_signal",
+    "cic_fubp1_oligo_signal",
+    "race_asian",
+    "race_black_or_african_american",
+    "race_unknown",
+    "race_white"
+  ],
+  "missing_indicator_columns": [],
+  "dropped_high_missing_columns": [],
+  "dropped_zero_variance_global": [],
+  "dropped_zero_variance_train": [],
+  "dropped_collinear_train": [],
+  "n_duplicates_dropped": 0,
+  "extra_feature_subsets": {
+    "mutations_only_20_genes": [
+      "idh1",
+      "tp53",
+      "atrx",
+      "pten",
+      "egfr",
+      "cic",
+      "muc16",
+      "pik3ca",
+      "nf1",
+      "pik3r1",
+      "fubp1",
+      "rb1",
+      "notch1",
+      "bcor",
+      "csmd3",
+      "smarca4",
+      "grin2a",
+      "idh2",
+      "fat4",
+      "pdgfra"
+    ],
+    "clinical_plus_engineered": [
+      "gender",
+      "age_at_diagnosis",
+      "total_mutation_count",
+      "idh_any_mutated",
+      "idh_tp53_atrx_triad",
+      "pten_egfr_gbm_signal",
+      "cic_fubp1_oligo_signal",
+      "race_asian",
+      "race_black_or_african_american",
+      "race_unknown",
+      "race_white"
+    ]
+  },
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5)",
+  "cv_n_splits": 5,
+  "split_method": "stratified_group_split_search_70_15_15",
+  "split_summary": {
+    "train": {
+      "rows": 600,
+      "subjects": 600,
+      "class_counts": {
+        "0": 348,
+        "1": 252
+      }
+    },
+    "val": {
+      "rows": 129,
+      "subjects": 129,
+      "class_counts": {
+        "0": 75,
+        "1": 54
+      }
+    },
+    "test": {
+      "rows": 129,
+      "subjects": 129,
+      "class_counts": {
+        "0": 75,
+        "1": 54
+      }
+    }
+  },
+  "class_balance_overall": {
+    "0": 498,
+    "1": 360
+  },
+  "class_weights_train": {
+    "0": 0.862069,
+    "1": 1.190476
+  },
+  "fold_class_counts": {
+    "fold_0": {
+      "0": 99,
+      "1": 73
+    },
+    "fold_1": {
+      "0": 100,
+      "1": 72
+    },
+    "fold_2": {
+      "0": 100,
+      "1": 71
+    },
+    "fold_3": {
+      "0": 100,
+      "1": 71
+    },
+    "fold_4": {
+      "0": 99,
+      "1": 73
+    }
+  },
+  "recommended_calibration": "sigmoid",
+  "recommended_models": [
+    "CatBoostClassifier",
+    "LightGBM",
+    "LogisticRegression (L2, RobustScaled)",
+    "RandomForestClassifier"
+  ],
+  "target_metric_benchmark": {
+    "accuracy_goal": 0.86,
+    "primary_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "roc_auc",
+      "brier_score"
+    ]
+  },
+  "extra_metadata": {
+    "has_healthy_controls": false,
+    "source_file_used": "TCGA_GBM_LGG_Mutations_all.csv",
+    "reference_complete_case_rows": 839,
+    "dropped_placeholder_grade_rows": 4,
+    "excluded_leakage_columns": [
+      "Project",
+      "Primary_Diagnosis",
+      "Case_ID"
+    ],
+    "race_onehot_categories_fit_on_train": [
+      "asian",
+      "black or african american",
+      "unknown",
+      "white"
+    ],
+    "sidecar_metadata_csv": "metadata.csv",
+    "note": "Non-imaging TCGA glioma clinical + somatic mutation panel (laboratory benchmark, not home-collected)."
+  }
+}

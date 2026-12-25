@@ -1,0 +1,188 @@
+{
+  "dataset_id": "05_uci_voice_acoustics",
+  "title": "Oxford Parkinson's Disease Voice Detection (UCI #174)",
+  "category": "neuro_proxy",
+  "source_condition": "parkinsons_vs_control",
+  "modality": "sustained_vowel_microphone_home_accessible",
+  "home_accessible": true,
+  "has_healthy_controls": true,
+  "status": "ready",
+  "primary_target": "target_neuro_abnormality",
+  "target_columns": [
+    "target_neuro_abnormality"
+  ],
+  "target_label_maps": {
+    "target_neuro_abnormality": {
+      "0": "healthy_control",
+      "1": "parkinsons"
+    }
+  },
+  "id_columns": [
+    "dataset_id",
+    "subject_id",
+    "record_id",
+    "source_condition"
+  ],
+  "n_rows_total": 195,
+  "n_unique_subjects": 32,
+  "n_features_raw_input": 28,
+  "n_features_final": 28,
+  "feature_columns_raw_input": [
+    "mdvp_fo_hz",
+    "mdvp_fhi_hz",
+    "mdvp_flo_hz",
+    "mdvp_jitter_pct",
+    "mdvp_jitter_abs",
+    "mdvp_rap",
+    "mdvp_ppq",
+    "mdvp_shimmer",
+    "mdvp_shimmer_d_b",
+    "shimmer_apq3",
+    "shimmer_apq5",
+    "mdvp_apq",
+    "nhr",
+    "hnr",
+    "rpde",
+    "dfa",
+    "spread1",
+    "spread2",
+    "d2",
+    "ppe",
+    "pitch_range_ratio",
+    "pitch_fhi_fo_ratio",
+    "pitch_flo_fo_ratio",
+    "hnr_to_nhr_ratio",
+    "jitter_shimmer_product",
+    "nonlinear_complexity_index",
+    "spread_product",
+    "ppe_d2_interaction"
+  ],
+  "feature_columns_final": [
+    "mdvp_fo_hz",
+    "mdvp_fhi_hz",
+    "mdvp_flo_hz",
+    "mdvp_jitter_pct",
+    "mdvp_jitter_abs",
+    "mdvp_rap",
+    "mdvp_ppq",
+    "mdvp_shimmer",
+    "mdvp_shimmer_d_b",
+    "shimmer_apq3",
+    "shimmer_apq5",
+    "mdvp_apq",
+    "nhr",
+    "hnr",
+    "rpde",
+    "dfa",
+    "spread1",
+    "spread2",
+    "d2",
+    "ppe",
+    "pitch_range_ratio",
+    "pitch_fhi_fo_ratio",
+    "pitch_flo_fo_ratio",
+    "hnr_to_nhr_ratio",
+    "jitter_shimmer_product",
+    "nonlinear_complexity_index",
+    "spread_product",
+    "ppe_d2_interaction"
+  ],
+  "missing_indicator_columns": [],
+  "dropped_high_missing_columns": [],
+  "dropped_zero_variance_global": [],
+  "dropped_zero_variance_train": [],
+  "dropped_collinear_train": [],
+  "n_rows_dropped_missing_target": 0,
+  "n_duplicates_dropped": 0,
+  "extra_feature_subsets": {
+    "home_mic_robust_features": [
+      "rpde",
+      "dfa",
+      "spread1",
+      "spread2",
+      "d2",
+      "ppe"
+    ]
+  },
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5)",
+  "cv_n_splits": 5,
+  "split_method": "stratified_group_split_search_70_15_15",
+  "split_summary": {
+    "train": {
+      "rows": 135,
+      "subjects": 22,
+      "class_counts": {
+        "0": 36,
+        "1": 99
+      }
+    },
+    "val": {
+      "rows": 30,
+      "subjects": 5,
+      "class_counts": {
+        "0": 6,
+        "1": 24
+      }
+    },
+    "test": {
+      "rows": 30,
+      "subjects": 5,
+      "class_counts": {
+        "0": 6,
+        "1": 24
+      }
+    }
+  },
+  "class_balance_overall": {
+    "0": 48,
+    "1": 147
+  },
+  "class_weights_train": {
+    "0": 1.875,
+    "1": 0.681818
+  },
+  "fold_class_counts": {
+    "fold_0": {
+      "1": 38
+    },
+    "fold_1": {
+      "0": 24,
+      "1": 18
+    },
+    "fold_2": {
+      "0": 12,
+      "1": 25
+    },
+    "fold_3": {
+      "0": 6,
+      "1": 36
+    },
+    "fold_4": {
+      "0": 6,
+      "1": 30
+    }
+  },
+  "recommended_calibration": "sigmoid",
+  "recommended_models": [
+    "SVC (RBF, RobustScaled, calibrated)",
+    "LogisticRegression (L2, RobustScaled)",
+    "RandomForestClassifier",
+    "CatBoostClassifier"
+  ],
+  "target_metric_benchmark": {
+    "accuracy_goal": 0.86,
+    "primary_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "roc_auc",
+      "brier_score"
+    ]
+  },
+  "extra_metadata": {
+    "dropped_explicit_collinear": [
+      "Jitter:DDP",
+      "Shimmer:DDA"
+    ],
+    "note": "Parkinson's sustained-vowel voice benchmark (not brain tumour labels)."
+  }
+}

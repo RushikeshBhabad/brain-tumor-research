@@ -1,0 +1,216 @@
+pipeline:
+  project_name: top5_brain_tumour_pipeline
+  random_seed: 42
+  n_splits: 5
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  missing_drop_threshold: 0.40
+  missing_indicator_threshold: 0.02
+  winsorize_percentiles: [1.0, 99.0]
+  collinearity_threshold: 0.999
+  calibration_isotonic_min_rows: 1000
+  target_metric_benchmark:
+    accuracy_goal: 0.86
+    primary_metrics:
+      - accuracy
+      - balanced_accuracy
+      - roc_auc
+      - brier_score
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: reports
+
+datasets:
+  01_qwn_nir_brain_tumour:
+    id: 01_qwn_nir_brain_tumour
+    title: "QWN/NIR MPLB Brain Tumour Plasma"
+    category: "true_brain_tumour"
+    source_condition: "brain_tumour_vs_non_tumour"
+    modality: "plasma_nanosensor_spectroscopy_lab"
+    home_accessible: false
+    zenodo_record_ids:
+      - 21602413
+      - 17343533
+    primary_target: "target_has_tumour"
+    secondary_targets:
+      - "target_tumour_type"
+    forbidden_targets: []
+    recommended_models:
+      - "CatBoostClassifier"
+      - "LightGBM"
+      - "LogisticRegression (L2, RobustScaled)"
+      - "SVC (RBF, calibrated)"
+
+  02_glioma_cognitive:
+    id: 02_glioma_cognitive
+    title: "Glioma Cognitive Performance (CNS Vital Signs)"
+    category: "true_brain_tumour"
+    source_condition: "glioma_hgg_vs_lgg"
+    modality: "cognitive_assessment_home_adaptable"
+    home_accessible: true
+    has_healthy_controls: false
+    figshare_article_id: 9178007
+    include_files:
+      - "CognPerformance.mat"
+      - "ClinicalData.mat"
+      - "Sociodemographics.mat"
+    exclude_files:
+      - "connectivityAAL.mat"
+      - "Efficiency.mat"
+    primary_target: "target_tumour_grade"
+    secondary_targets:
+      - "target_has_tumour"
+    forbidden_targets: []
+    recommended_models:
+      - "LogisticRegression (L2, C tuned)"
+      - "SVC (RBF, calibrated)"
+      - "RandomForestClassifier (shallow, regularized)"
+      - "CatBoostClassifier (depth=3-4)"
+
+  03_newhandpd_drawing:
+    id: 03_newhandpd_drawing
+    title: "NewHandPD Spiral/Meander/Circle Drawings"
+    category: "neuro_proxy"
+    source_condition: "parkinsons_vs_control"
+    modality: "drawing_image_and_kinematics_home_accessible"
+    home_accessible: true
+    github_repo: "emresahinn19/HandPD-NewHandPD-Dataset"
+    github_zip_url: "https://github.com/emresahinn19/HandPD-NewHandPD-Dataset/archive/refs/heads/main.zip"
+    fallback_url: "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/"
+    unesp_base_url: "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/"
+    unesp_archives:
+      healthy_images:
+        - "NewHealthy/HealthySpiral.zip"
+        - "NewHealthy/HealthyMeander.zip"
+        - "NewHealthy/HealthyCircle.zip"
+      patient_images:
+        - "NewPatients/PatientSpiral.zip"
+        - "NewPatients/PatientMeander.zip"
+        - "NewPatients/PatientCircle.zip"
+      healthy_signals:
+        - "NewHealthy/HealthySignal.zip"
+      patient_signals:
+        - "NewPatients/PatientSignal.zip"
+    primary_target: "target_neuro_abnormality"
+    secondary_targets: []
+    forbidden_targets:
+      - "target_has_tumour"
+      - "target_tumour_type"
+    recommended_models:
+      - "SVC (RBF, RobustScaled, calibrated)"
+      - "RandomForestClassifier"
+      - "LightGBM"
+      - "MLPClassifier (regularized, RobustScaled)"
+
+  04_daphnet_gait_imu:
+    id: 04_daphnet_gait_imu
+    title: "Daphnet Freezing of Gait (UCI #245)"
+    category: "neuro_proxy"
+    source_condition: "parkinsons_gait_anomaly"
+    modality: "triaxial_accelerometer_pocket_home_accessible"
+    home_accessible: true
+    uci_zip_url: "https://archive.ics.uci.edu/static/public/245/daphnet+freezing+of+gait.zip"
+    sampling_rate_hz: 64
+    window_seconds: 2.0
+    window_overlap: 0.50
+    freeze_ratio_threshold: 0.50
+    primary_target: "target_neuro_abnormality"
+    secondary_targets: []
+    forbidden_targets:
+      - "target_has_tumour"
+      - "target_tumour_type"
+    recommended_models:
+      - "LightGBM"
+      - "XGBoost / HistGradientBoostingClassifier"
+      - "CatBoostClassifier"
+      - "RandomForestClassifier"
+
+  05_uci_voice_acoustics:
+    id: 05_uci_voice_acoustics
+    title: "Oxford Parkinson's Disease Voice Detection (UCI #174)"
+    category: "neuro_proxy"
+    source_condition: "parkinsons_vs_control"
+    modality: "sustained_vowel_microphone_home_accessible"
+    home_accessible: true
+    data_url: "https://archive.ics.uci.edu/ml/machine-learning-databases/parkinsons/parkinsons.data"
+    drop_collinear_cols:
+      - "Jitter:DDP"
+      - "Shimmer:DDA"
+    home_mic_robust_features:
+      - "rpde"
+      - "dfa"
+      - "spread1"
+      - "spread2"
+      - "d2"
+      - "ppe"
+    primary_target: "target_neuro_abnormality"
+    secondary_targets: []
+    forbidden_targets:
+      - "target_has_tumour"
+      - "target_tumour_type"
+    recommended_models:
+      - "SVC (RBF, RobustScaled, calibrated)"
+      - "LogisticRegression (L2, RobustScaled)"
+      - "RandomForestClassifier"
+      - "CatBoostClassifier"
+
+  06_uci_glioma_grading_759:
+    id: 06_uci_glioma_grading_759
+    title: "UCI Glioma Grading Clinical & Mutation Features (UCI #759)"
+    category: "true_brain_tumour_lab"
+    source_condition: "glioma_gbm_vs_lgg"
+    modality: "clinical_and_somatic_mutation_panel_lab"
+    home_accessible: false
+    has_healthy_controls: false
+    uci_zip_url: "https://archive.ics.uci.edu/static/public/759/glioma+grading+clinical+and+mutation+features+dataset.zip"
+    primary_target: "target_tumour_grade"
+    secondary_targets:
+      - "target_tumour_type"
+    forbidden_targets: []
+    leakage_columns:
+      - "Project"
+      - "Primary_Diagnosis"
+      - "Case_ID"
+    recommended_models:
+      - "CatBoostClassifier"
+      - "LightGBM"
+      - "LogisticRegression (L2, RobustScaled)"
+      - "RandomForestClassifier"
+
+  07_cgga_glioma_cohort:
+    id: 07_cgga_glioma_cohort
+    title: "CGGA Glioma mRNA-seq Cohort (mRNAseq_693 + mRNAseq_325)"
+    category: "true_brain_tumour_lab"
+    source_condition: "glioma_who_grade"
+    modality: "rna_seq_expression_and_clinical_lab"
+    home_accessible: false
+    has_healthy_controls: false
+    cgga_portal_url: "https://www.cgga.org.cn/download.jsp"
+    mirror_base_url: "https://huggingface.co/datasets/mj0jpgg/tcga_cptac_cgga/resolve/main/"
+    cgga_files:
+      mrnaseq_693_clinical: "cgga/mrna_seq_693/cgga_mrnaseq_693_clinical.zip"
+      mrnaseq_693_rsem: "cgga/mrna_seq_693/cgga_mrnaseq_693_rsem_genes.zip"
+      mrnaseq_325_clinical: "cgga/mrna_seq_325/cgga_mrnaseq_325_clinical.zip"
+      mrnaseq_325_rsem: "cgga/mrna_seq_325/cgga_mrnaseq_325_rsem_genes.zip"
+    top_k_genes: 200
+    internal_val_ratio: 0.20
+    primary_target: "target_tumour_grade_high"
+    secondary_targets:
+      - "target_tumour_grade_who"
+    forbidden_targets: []
+    leakage_columns:
+      - "Histology"
+      - "OS"
+      - "Censor (alive=0; dead=1)"
+      - "Chemo_status (TMZ treated=1;un-treated=0)"
+      - "Radio_status (treated=1;un-treated=0)"
+    recommended_models:
+      - "LogisticRegression (L2, RobustScaled)"
+      - "SVC (RBF, RobustScaled, calibrated)"
+      - "LightGBM"
+      - "CatBoostClassifier"

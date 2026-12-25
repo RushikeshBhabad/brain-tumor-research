@@ -1,0 +1,316 @@
+{
+  "project_name": "top5_brain_tumour_pipeline",
+  "generated_utc": "2026-12-25T07:50:46.038323+00:00",
+  "datasets": {
+    "01_qwn_nir_brain_tumour": {
+      "status": "ready",
+      "selected_zenodo_record_id": 23364299,
+      "concept_record_id": "17343532",
+      "versions_seen": {
+        "23364299": [
+          "Plate Corrections for Data.zip",
+          "Labels.zip",
+          "processed data.zip",
+          "Python.zip",
+          "spectral data.zip"
+        ],
+        "21602413": [
+          "README.docx"
+        ],
+        "17343533": [
+          "Corrections.zip",
+          "Labels.zip",
+          "Scripts.zip",
+          "Experiments.zip"
+        ]
+      },
+      "readme_21602413_text": "Incorrect and erroneous files included in prior upload. Updated files will be uploaded shortly.",
+      "skipped_large_archives": [
+        {
+          "key": "spectral data.zip",
+          "size_bytes": 1022571266,
+          "reason": "skipped_raw_1gb_archive_using_processed_tables"
+        }
+      ],
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/21602413/files/README.docx/content",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/01_qwn_nir_brain_tumour/README_21602413.docx",
+          "timestamp_utc": "2026-12-25T07:50:48.834262+00:00",
+          "http_status": 200,
+          "size_bytes": 13500,
+          "sha256": "92912165d9c37dc0a5a3fc5c2d7d1d6a69e77f83132a1c7b82cd1895c30ade07",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://zenodo.org/api/records/23364299/files/Plate%20Corrections%20for%20Data.zip/content",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/01_qwn_nir_brain_tumour/Plate_Corrections_for_Data.zip",
+          "timestamp_utc": "2026-12-25T07:50:48.846929+00:00",
+          "http_status": 200,
+          "size_bytes": 10470,
+          "sha256": "78a19201312fba920e1b2c699cd2d4a4a8730f9773d014924d1b12ec25a54bee",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://zenodo.org/api/records/23364299/files/Labels.zip/content",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/01_qwn_nir_brain_tumour/Labels.zip",
+          "timestamp_utc": "2026-12-25T07:50:48.847324+00:00",
+          "http_status": 200,
+          "size_bytes": 641211,
+          "sha256": "daec567da0235ee2ac94fefd4524e0899deec1babc16874bfa078db89dc7822e",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://zenodo.org/api/records/23364299/files/processed%20data.zip/content",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/01_qwn_nir_brain_tumour/processed_data.zip",
+          "timestamp_utc": "2026-12-25T07:50:48.850212+00:00",
+          "http_status": 200,
+          "size_bytes": 1649673,
+          "sha256": "7ef2295168c794ba3db4ace166efd75b284e8c9c3fff1aa16e6b06da4fc85df8",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://zenodo.org/api/records/23364299/files/Python.zip/content",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/01_qwn_nir_brain_tumour/Python.zip",
+          "timestamp_utc": "2026-12-25T07:50:48.855315+00:00",
+          "http_status": 200,
+          "size_bytes": 56403,
+          "sha256": "cc0be0b454ed87fb6b5732dae2288753e5c134a172f469f70079c495c2ef9df1",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "n_samples_combined": 739
+    },
+    "02_glioma_cognitive": {
+      "status": "ready",
+      "api_url": "https://api.figshare.com/v2/articles/9178007",
+      "api_http_status": 200,
+      "files": [
+        {
+          "url": "https://ndownloader.figshare.com/files/16724498",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/02_glioma_cognitive/CognPerformance.mat",
+          "timestamp_utc": "2026-12-25T07:50:57.219719+00:00",
+          "http_status": 200,
+          "size_bytes": 3203,
+          "sha256": "fee6d9c2b3f0f594c90f332c2866a58b5898367e0d7f8238209bc54109e4ab4c",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://ndownloader.figshare.com/files/16724501",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/02_glioma_cognitive/ClinicalData.mat",
+          "timestamp_utc": "2026-12-25T07:50:57.220537+00:00",
+          "http_status": 200,
+          "size_bytes": 547,
+          "sha256": "c5336bb9d5b0c2a67e68d9437bd097b76f032816bdb47e90a302775a74126856",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://ndownloader.figshare.com/files/16724504",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/02_glioma_cognitive/Sociodemographics.mat",
+          "timestamp_utc": "2026-12-25T07:50:57.220654+00:00",
+          "http_status": 200,
+          "size_bytes": 496,
+          "sha256": "6e573ca85519efc8608bb1ada3f7c2c59d6facc8365475261ff432ac83b492ab",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "skipped_mri_or_aux_files": [
+        "connectivityAAL.mat",
+        "Efficiency.mat",
+        "Regression.m"
+      ]
+    },
+    "03_newhandpd_drawing": {
+      "status": "ready",
+      "source_mirror": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/",
+      "note_on_github_repo": "emresahinn19/HandPD-NewHandPD-Dataset was verified to be 7.6 GB and unrelated (vin/train car images), so official UNESP NewHandPD mirror zips were used instead.",
+      "files": [
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewHealthy/HealthySpiral.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/HealthySpiral.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.709818+00:00",
+          "http_status": 200,
+          "size_bytes": 23757936,
+          "sha256": "ac7241e940ce26063980e24b74c961b7140d24f7cda924f39b49711733c80b50",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewHealthy/HealthyMeander.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/HealthyMeander.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.730601+00:00",
+          "http_status": 200,
+          "size_bytes": 15668946,
+          "sha256": "0ed07f6dd2bcad7c0e2460724dbc73a2520e34d7060e2ad2ebc38c176333e45a",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewHealthy/HealthyCircle.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/HealthyCircle.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.742548+00:00",
+          "http_status": 200,
+          "size_bytes": 1501537,
+          "sha256": "2b17f8af8f538d4ed6f56c1c2415c4ffa432376a294c7ce86c3b4b44ddd12f79",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewPatients/PatientSpiral.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/PatientSpiral.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.743533+00:00",
+          "http_status": 200,
+          "size_bytes": 47623086,
+          "sha256": "894f725fe1d558606bbe08c98d2bce412c9f8db55b9a1a902ce49c1f11534f1a",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewPatients/PatientMeander.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/PatientMeander.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.770021+00:00",
+          "http_status": 200,
+          "size_bytes": 32439535,
+          "sha256": "2b8cdc2eaa67bb284c479018f5c211585977cefec755c30d22853b00a660f031",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewPatients/PatientCircle.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/PatientCircle.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.788021+00:00",
+          "http_status": 200,
+          "size_bytes": 2508729,
+          "sha256": "6ea45d35b66448a74a425efe5e8506d2a3779149fa6f39b0ae7b1bb94f9e6d17",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewHealthy/HealthySignal.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/HealthySignal.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.789478+00:00",
+          "http_status": 200,
+          "size_bytes": 151916860,
+          "sha256": "f278f12f0eae53ab031824bdd884a9804c1fa3f0b1512ae9e10c389deff44289",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://wwwp.fc.unesp.br/~papa/pub/datasets/Handpd/NewPatients/PatientSignal.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/03_newhandpd_drawing/PatientSignal.zip",
+          "timestamp_utc": "2026-12-25T07:50:57.874386+00:00",
+          "http_status": 200,
+          "size_bytes": 251451298,
+          "sha256": "51dad3fb56e0a72342091454f5ab80863a3733474ada43073f678ec24bf03517",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "n_images": 594,
+      "n_signals_matched": 660
+    },
+    "04_daphnet_gait_imu": {
+      "status": "ready",
+      "files": [
+        {
+          "url": "https://archive.ics.uci.edu/static/public/245/daphnet+freezing+of+gait.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/04_daphnet_gait_imu/daphnet_freezing_of_gait.zip",
+          "timestamp_utc": "2026-12-25T07:51:16.365575+00:00",
+          "http_status": 200,
+          "size_bytes": 21443961,
+          "sha256": "27c6173b3acee75a69284903756b9011a00766c1bbb743c37fc884c5dbc39399",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "n_session_files": 17,
+      "n_windows": 17790
+    },
+    "05_uci_voice_acoustics": {
+      "status": "ready",
+      "files": [
+        {
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/parkinsons/parkinsons.data",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/05_uci_voice_acoustics/parkinsons.data",
+          "timestamp_utc": "2026-12-25T07:51:31.495610+00:00",
+          "http_status": 200,
+          "size_bytes": 40697,
+          "sha256": "a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5",
+          "cached": true,
+          "error": null
+        }
+      ]
+    },
+    "06_uci_glioma_grading_759": {
+      "status": "ready",
+      "files": [
+        {
+          "url": "https://archive.ics.uci.edu/static/public/759/glioma+grading+clinical+and+mutation+features+dataset.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/06_uci_glioma_grading_759/uci_759_glioma_grading.zip",
+          "timestamp_utc": "2026-12-25T07:51:31.964651+00:00",
+          "http_status": 200,
+          "size_bytes": 309032,
+          "sha256": "175daebabb5e53695b573feb35b7ddf76c23638042124e1c51658a52f6bc6321",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "n_rows": 858
+    },
+    "07_cgga_glioma_cohort": {
+      "status": "ready",
+      "primary_portal_note": "Official www.cgga.org.cn returned HTTP 503 ('Under Maintenance') at probe time; downloaded unmodified official CGGA 20200506 archives from open HuggingFace mirror mj0jpgg/tcga_cptac_cgga.",
+      "files": [
+        {
+          "url": "https://huggingface.co/datasets/mj0jpgg/tcga_cptac_cgga/resolve/main/cgga/mrna_seq_693/cgga_mrnaseq_693_clinical.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/07_cgga_glioma_cohort/cgga_mrnaseq_693_clinical.zip",
+          "timestamp_utc": "2026-12-25T07:51:32.825993+00:00",
+          "http_status": 200,
+          "size_bytes": 8418,
+          "sha256": "4a587a484f2560232a887def1a99f908a7067ba300bf01a21b3cc65748e40268",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/mj0jpgg/tcga_cptac_cgga/resolve/main/cgga/mrna_seq_693/cgga_mrnaseq_693_rsem_genes.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/07_cgga_glioma_cohort/cgga_mrnaseq_693_rsem_genes.zip",
+          "timestamp_utc": "2026-12-25T07:51:32.826232+00:00",
+          "http_status": 200,
+          "size_bytes": 29738046,
+          "sha256": "5c4971d75fd7121be73d6e91b334d5b9dd44f4b8d24b9b0ca80ac92ee623a08d",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/mj0jpgg/tcga_cptac_cgga/resolve/main/cgga/mrna_seq_325/cgga_mrnaseq_325_clinical.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/07_cgga_glioma_cohort/cgga_mrnaseq_325_clinical.zip",
+          "timestamp_utc": "2026-12-25T07:51:32.855064+00:00",
+          "http_status": 200,
+          "size_bytes": 4546,
+          "sha256": "e8c00648666bb97ab3d68132970590b0f6713951c3b849ed83f13d421037e28e",
+          "cached": true,
+          "error": null
+        },
+        {
+          "url": "https://huggingface.co/datasets/mj0jpgg/tcga_cptac_cgga/resolve/main/cgga/mrna_seq_325/cgga_mrnaseq_325_rsem_genes.zip",
+          "local_path": "/home/bumblebee/brain tumor/top5_brain_tumour_pipeline/data/raw/07_cgga_glioma_cohort/cgga_mrnaseq_325_rsem_genes.zip",
+          "timestamp_utc": "2026-12-25T07:51:32.855271+00:00",
+          "http_status": 200,
+          "size_bytes": 14292049,
+          "sha256": "78f1549f5d369f2381fa11501855929d4b5e493a2d129a3c81af2f522afb186b",
+          "cached": true,
+          "error": null
+        }
+      ],
+      "n_rows_combined": 1013
+    }
+  }
+}

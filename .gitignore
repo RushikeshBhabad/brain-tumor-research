@@ -1,0 +1,37 @@
+# Raw & interim downloads (large; regenerate via `python3 src/run_all.py`)
+data/raw/
+data/interim/
+
+# Processed large CSVs & binary artifacts (keep lightweight schema_and_stats.json tracked!)
+data/processed/*/*.csv
+data/processed/*/*.joblib
+
+# Track compact per-dataset schemas and stats
+!data/processed/*/schema_and_stats.json
+
+# Archives, images, raw data binaries
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.mat
+*.numbers
+*.jpg
+*.jpeg
+*.png
+*.part
+
+# Python / testing / OS clutter
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
